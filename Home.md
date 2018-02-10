@@ -78,7 +78,7 @@ def __init__(self, interval, exchange, base_currency, quote_currency, is_simulat
     def on_data(self, candle):
         buy_condition = self.buy_signal.check_condition(candle)
         if self.get_open_position_count() >= self.position_limit:
-            pass`
+            pass
         elif buy_condition:
             self.long(self.order_quantity, self.fixed_stoploss_percent, self.trailing_stoploss_percent, self.profit_target_percent)
 ```
