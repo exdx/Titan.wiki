@@ -1,5 +1,5 @@
 # Titan Wiki
-Here you can find more in depth documentation regarding the inner workings of Titan. From a high level, Titan is a framework built on top of ccxt which aims to provide an interface and set of utilities for writing algorithmic strategies. Titan handles the storage, listening, and feed of market data, upon which it provides a structure and interface for combining indicators and buy/sell rules to define strategies. As it currently sits, Titan supports strategies that utilize a single trading pair, exchange, and data resolution combo (i.e. 5m, 1h, or 1d candles). However, future plans include supporting different types of strategies including things like arbitrage, multiple data resolutions, and shifting to a different trading pair dynamically.
+Here you can find more in depth documentation regarding the inner workings of Titan. From a high level, Titan is a framework built on top of ccxt which aims to provide an interface and set of utilities for writing algorithmic trading strategies. Titan handles the storage, listening, and feed of market data, upon which it provides a structure and interface for combining indicators and buy/sell rules to define strategies. As it currently sits, Titan supports strategies that utilize a single trading pair, exchange, and data resolution combo (i.e. 5m, 1h, or 1d candles). However, future plans include supporting different types of strategies including things like arbitrage, multiple data resolutions, and shifting to a different trading pair dynamically.
 
 
 ## Titan Core
@@ -28,14 +28,13 @@ The Position class is a container for an order which allows custom stop-losses, 
 Strategies tie together the functionality of Titan by providing an interface to program order behavior based on market data. Strategies can be created by inheriting from BaseStrategy, and implementing an __init__() method and the on_data() method. In addition strategies can make use of signal generators and indicators (explained below). 
 
 ### BaseStrategy
-Current strategies inherit from BaseStrategy which is constructed with a data resolution (interval), a target market, and a simulated flag. When started, the strategy will subscribe (and create if necessary) to the correct MarketWatcher via pypubsub. The strategy times candles, TA calculations, and actions through its __update(candle) method which is called with each candle in a market data stream. This can be used on historical as well as live market data. After a strategy is instantiated it can go straight to listening for new candles, or it can be warmed up or simulated on historical data. Each the __update() is called it will do the following things in order:
+Current strategies inherit from BaseStrategy which is constructed with a data resolution (interval), a target market, and a simulated flag. When started, the strategy will subscribe (and create if necessary) to the correct MarketWatcher via pypubsub. The strategy times candles, TA calculations, and actions through its __update(candle) method which is called with each candle in a market data stream. This can be used on historical as well as live market data. After a strategy is instantiated it can go straight to listening for new candles, or it can be warmed up or simulated on historical data. Each time the __update() is called it will do the following things in order:
 
 1. Update TA calculations via the Market object
 2. Update any open positions to check if stop-loss or profit target has been met
 3. Call on_data() method (this is the method that is implemented by inheriting strategies)
 
 The current BaseStrategy also provides long() method which will open a long position defined by the following parameters:
-
 order_quantity - The quantity of the base asset for the position
 profit_target_percent - The percent above the order price at which to sell off each position
 fixed_stoploss_percent - The percent below the order price at which to sell off each position
