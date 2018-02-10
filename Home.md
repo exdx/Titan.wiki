@@ -61,20 +61,24 @@ Currently Titan comes with a POC strategy (strategies/poc_strategy.py) which con
 - fixed_stoploss_percent - Percent of fixed stop loss for all positions opened by the strategy
 - trailing_stoploss_percent - Percent of all trailing stop loss for all positions opened by the strategy
 
-`    def __init__(self, interval, exchange, base_currency, quote_currency, is_simulated, fma_periods, sma_periods, sim_balance=0):
+```python
+def __init__(self, interval, exchange, base_currency, quote_currency, is_simulated, fma_periods, sma_periods, sim_balance=0):
         super().__init__(interval, exchange, base_currency, quote_currency, is_simulated, sim_balance)
         self.order_quantity = 1
         self.position_limit = 1
         self.buy_signal = sma_crossover_signal.SmaCrossoverSignal(self.market, self.interval, fma_periods, sma_periods, self)
         self.profit_target_percent = 1.03
         self.fixed_stoploss_percent = .90
-        self.trailing_stoploss_percent = .97`
+        self.trailing_stoploss_percent = .97
+```
 
 - When on_data() is called, the strategy will check the buy signal and if the position_limit has been reached. If the buy signal returns true, and the position limit has not been reached, the strategy will open a long position. (Remember, on each candle, the BaseStrategy will update all of the previously opened positions do all of the calculations before this method is called)
 
-`    def on_data(self, candle):`
-`        buy_condition = self.buy_signal.check_condition(candle)`
-`        if self.get_open_position_count() >= self.position_limit:`
-`            pass`
-`        elif buy_condition:`
-`            self.long(self.order_quantity, self.fixed_stoploss_percent, self.trailing_stoploss_percent,` `self.profit_target_percent)`
+```python
+    def on_data(self, candle):
+        buy_condition = self.buy_signal.check_condition(candle)
+        if self.get_open_position_count() >= self.position_limit:
+            pass`
+        elif buy_condition:
+            self.long(self.order_quantity, self.fixed_stoploss_percent, self.trailing_stoploss_percent, self.profit_target_percent)
+```
