@@ -72,9 +72,9 @@ Currently Titan comes with a POC strategy (strategies/poc_strategy.py) which con
 
 - When on_data() is called, the strategy will check the buy signal and if the position_limit has been reached. If the buy signal returns true, and the position limit has not been reached, the strategy will open a long position. (Remember, on each candle, the BaseStrategy will update all of the previously opened positions do all of the calculations before this method is called)
 
-`    def on_data(self, candle):
-        buy_condition = self.buy_signal.check_condition(candle)
-        if self.get_open_position_count() >= self.position_limit:
-            pass
-        elif buy_condition:
-            self.long(self.order_quantity, self.fixed_stoploss_percent, self.trailing_stoploss_percent, self.profit_target_percent)`
+`    def on_data(self, candle):`
+`        buy_condition = self.buy_signal.check_condition(candle)`
+`        if self.get_open_position_count() >= self.position_limit:`
+`            pass`
+`        elif buy_condition:`
+`            self.long(self.order_quantity, self.fixed_stoploss_percent, self.trailing_stoploss_percent,` `self.profit_target_percent)`
