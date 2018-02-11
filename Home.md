@@ -5,8 +5,6 @@ Here you can find more in depth documentation regarding the inner workings of Ti
 ## Titan Core
 Titan's core module contains the basic functionality for keeping in touch with the markets as well as everything database related. This module will be able to run on its own as a headless version of the system once more hooks are added. The core module is able to listen and store market data for any exchange, pair, and time resolution available through ccxt. This is accomplished by the following:
 
-![](https://cdn.discordapp.com/attachments/410822410544218122/412038031378481153/bot_activity_new.PNG)
-
 ### MarketWatcher
 The MarketWatcher class defines an object which is responsible for keeping in sync with market data of a specific resolution on a specific exchange, of a specific pair (i.e. GDAX, LTC/BTC, 1h). Each market watcher that is instantiated is an active object that will run on its own thread and keep the database in sync with data from the API for its respective pair/resolution. When it gets a new candle, it will pass it along to the strategies that are subscribed via pypubsub.
 
@@ -49,7 +47,12 @@ Indicators are implemented in Titan by inheriting from BaseIndicator and impleme
 Signal generators are simply a place to contain logic that combines Indicators and other data into buy or sell signals. Signal generators in Titan are implemented by inheriting from BaseSignalGenerator and implementing check_condition(candle) which will be called with each new candle and return True or False depending on whether to buy/sell. 
 
 In practice, a signal generator is not exactly needed with Titan, and all the same logic can be coded in the on_data() method of a strategy. However, as more diverse strategies types will eventually be supported beyond the current BaseStrategy, it was decided a separation of concerns would be beneficial.
+## Diagrams
 
+### Activity Diagram
+![](https://cdn.discordapp.com/attachments/410822410544218122/412038031378481153/bot_activity_new.PNG)
+
+### Abstract Class Diagram
 ![](https://cdn.discordapp.com/attachments/410822410544218122/412038039531945984/bot_class_new.png)
 
 ### Titan POC Strategy
