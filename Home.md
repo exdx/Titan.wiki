@@ -50,7 +50,7 @@ In practice, a signal generator is not exactly needed with Titan, and all the sa
 ## Diagrams
 
 ### Activity Diagram
-![](https://cdn.discordapp.com/attachments/410822410544218122/412038031378481153/bot_activity_new.PNG)
+![](https://trello-attachments.s3.amazonaws.com/5a27538a5db071d420da8999/5a5576e1d64b2e997ff60f23/bb8cbaba5e8d014e42a3a777275fb505/bot_activity_new.PNG)
 
 ### Abstract Class Diagram
 ![](https://cdn.discordapp.com/attachments/410822410544218122/412038039531945984/bot_class_new.png)
